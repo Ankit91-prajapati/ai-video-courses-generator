@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useAuth } from "@/features/auth/auth-provider";
+import { useAuth } from "@/features/auth/auth-provider"; 
 import { CoursePlayer } from "@/features/player/course-player";
 import { useSlideDurations } from "@/features/player/use-slide-durations";
 import { ApiError, api, errorMessage } from "@/lib/api";
@@ -55,7 +55,7 @@ export function CourseWorkspace({ courseId }: { courseId: string }) {
         );
         setStatus((current) => ({ ...current, [chapter.chapterId]: "idle" }));
       } catch (error) {
-        const message = errorMessage(error);
+        const message = "Free tier limit reached. Please try again after some time";
         setStatus((current) => ({ ...current, [chapter.chapterId]: "failed" }));
         setFailures((current) => ({ ...current, [chapter.chapterId]: message }));
         if (!(error instanceof ApiError && error.status === 401)) toast.error(`${chapter.chapterTitle}: ${message}`);
