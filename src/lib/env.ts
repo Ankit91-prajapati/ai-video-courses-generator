@@ -36,7 +36,7 @@ const schema = z.object({
   AUDIO_STORAGE: z.enum(["local", "supabase"]).default("local"),
   SUPABASE_URL: z.string().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
-  SUPABASE_BUCKET: z.string().default("audio"),
+  SUPABASE_BUCKET: z.string().default("ai-audio-store"),
 });
 
 export type Env = z.infer<typeof schema>;
